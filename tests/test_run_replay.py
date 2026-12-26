@@ -1,17 +1,13 @@
 """A whole run of main.py replayed from its log (src/run_replay.py, report section 8.6).
 
-Run from the repository root:   python -m pytest notebooks/test_run_replay.py -q
+Run from the repository root:   python -m pytest tests/test_run_replay.py -q
 """
-
-import os
-import sys
 
 import matplotlib
 import numpy as np
 import pytest
 
 matplotlib.use("Agg")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import matplotlib.pyplot as plt  # noqa: E402
 

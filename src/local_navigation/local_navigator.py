@@ -75,6 +75,8 @@ class LocalCommand:
 
 
 class LocalNavigator:
+    """State machine that drives around the cylinder (see the top of the file)."""
+
     def __init__(self):
         # Set by set_map() (the virtual world of the map): path_is_free(points) -> bool, True when the robot
         # driving through these points stays clear of the map obstacles and of the arena edges. None: not checked.
@@ -82,12 +84,14 @@ class LocalNavigator:
         self.reset()
     
     def set_map(self, world_map):
+        """Give the map of the camera: the proximity sensors cannot see its obstacles nor the arena edges."""
         self.map_world = build_virtual_world(world_map)
         self.path_is_free = self.map_world.path_is_free
         self.last_virtual_prox = None
 
 
     def navigate(self, proximity, pose, target, goal, dt, ground=None):
+        """One iteration, called by the FSM: step() with the virtual readings of the map added to the real ones."""
         if ground is not None and np.all(
             np.asarray(ground, dtype=float) < config.GROUND_THRESHOLD
         ):
@@ -137,6 +141,7 @@ class LocalNavigator:
 
     @property
     def active(self):
+        """True while the local navigation drives the robot."""
         return self.state in (TURN, FORWARD, ALIGN)
 
     def obstacle_in_way(self, prox):
@@ -300,12 +305,14 @@ class LocalNavigator:
 
     # ---------------------------------------------------------------------------------------- commands
     def turn(self, error, reason=""):
+        """Turn on the spot by `error` rad, slower near the end."""
         # slower near the target angle (config.K_TURN): no overshoot with main.py's loop at ~4 Hz
         speed = min(config.TURN_SPEED, max(config.TURN_MIN_SPEED, config.K_TURN * abs(error)))
         speed = speed if error > 0 else -speed                            # error > 0: turn left
         return self.drive(-speed, speed, reason)
 
     def drive(self, left, right, reason=""):
+        """Command with these wheel speeds (Thymio units)."""
         self.last_wheels = (left, right)
         return LocalCommand(active=True, left=left, right=right, state=self.state, side=self.side, reason=reason)
 

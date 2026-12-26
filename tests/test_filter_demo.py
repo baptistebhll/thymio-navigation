@@ -1,19 +1,15 @@
 """Demonstrators of the Kalman filter (src/filtering/demo.py, report section 5.13), on the saved runs of main.py.
 
 Run from the repository root:
-    python -m pytest notebooks/test_filter_demo.py -q
+    python -m pytest tests/test_filter_demo.py -q
 """
 
-import os
-import sys
 import time
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from src.filtering import demo  # noqa: E402
+from src.filtering import demo
 
 
 @pytest.fixture

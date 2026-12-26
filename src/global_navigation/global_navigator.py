@@ -7,6 +7,8 @@ from .pathfinding import global_path_find
 
 
 class GlobalNavigator:
+    """Plans the path on the static map and gives the next waypoint to reach."""
+
     def __init__(self, world_map=None, tolerance=10, planner="A*"):
         self.world_map = world_map
         self.tolerance = tolerance
@@ -22,10 +24,12 @@ class GlobalNavigator:
         self.index = 1
 
     def set_path(self, path):
+        """Follow this path from its first waypoint after the start."""
         self.path = path
         self.index = 1
 
     def plan(self, pose, goal):
+        """Plan the path from `pose` to `goal`. Returns False if there is none."""
         segments, start, goal = visibility_graph(
             self.world_map,
             pose[:2],
@@ -42,6 +46,7 @@ class GlobalNavigator:
         return path is not None
 
     def get_target(self, current_pos):
+        """Next waypoint (x, y), skipping those closer than the tolerance. None at the end of the path."""
         if self.path is None:
             return None
 

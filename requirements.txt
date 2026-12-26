@@ -1,7 +1,7 @@
-numpy
-matplotlib
-opencv-contrib-python>=4.7
-tdmclient
-jupyter
-pytest
-ipywidgets>=8,<9
+# Tested with Python 3.12. These are the versions used with the robot. Stay below Python 3.14: tdmclient relies on
+# parts of the ast module that 3.14 removes.
+numpy==2.0.2
+matplotlib==3.9.4
+opencv-contrib-python==5.0.0.93
+tdmclient==0.1.21
+pytest==8.4.2

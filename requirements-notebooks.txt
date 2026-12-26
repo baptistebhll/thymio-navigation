@@ -1,0 +1,5 @@
+# To run the report and the notebooks (Jupyter and its sliders), on top of requirements.txt
+-r requirements.txt
+jupyter==1.1.1
+ipywidgets==8.1.9
+nbconvert==7.17.2

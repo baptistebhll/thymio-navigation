@@ -1,8 +1,8 @@
-"""Tune the filter by replaying the logs of notebooks/tracker_live.py (no robot needed).
+"""Tune the filter by replaying the logs of scripts/tracker_live.py (no robot needed).
 
-    python notebooks/tune_filter.py                               # grid search on all the logs
-    python notebooks/tune_filter.py --hide-every 15 --hide-for 6  # (default) extra hidden windows
-    python notebooks/tune_filter.py --plot fig.png --k-turn 3 --min-std 2 1   # one setting, error plot
+    python scripts/tune_filter.py                               # grid search on all the logs
+    python scripts/tune_filter.py --hide-every 15 --hide-for 6  # (default) extra hidden windows
+    python scripts/tune_filter.py --plot fig.png --k-turn 3 --min-std 2 1   # one setting, error plot
 
 A log contains everything the filter used during the run: the measured wheel speeds and their times, and
 the camera poses with their capture times. They are fed again to PoseTracker with other constants.

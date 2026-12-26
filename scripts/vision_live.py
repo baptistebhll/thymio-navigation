@@ -1,8 +1,8 @@
 """Live vision viewer (webcam).
 
-    python notebooks/vision_live.py --list                     # find the camera index
-    python notebooks/vision_live.py --camera 1                 # real A3 arena
-    python notebooks/vision_live.py --camera 1 --arena 700 500 # smaller rectangle of printed markers
+    python scripts/vision_live.py --list                     # find the camera index
+    python scripts/vision_live.py --camera 1                 # real A3 arena
+    python scripts/vision_live.py --camera 1 --arena 700 500 # smaller rectangle of printed markers
                                                                # (W H = measured distances between outer corners)
 
 Keys:  m = build the obstacle map (robot and goal off the arena), shows the grown obstacles

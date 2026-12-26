@@ -29,7 +29,7 @@ What it adds around PoseEKF:
   (innovation distance above `gate`) is ignored. If this happens `reset_after` times in a row, the robot
   was really moved (kidnapping, e.g. moved by hand) and the filter restarts at the camera pose.
 - Log: with `log_path` (e.g. new_log_path("fsm")), every call is written to a CSV file, in the format of
-  notebooks/tracker_live.py, so that a real run can be replayed with notebooks/tune_filter.py. Rows are
+  scripts/tracker_live.py, so that a real run can be replayed with scripts/tune_filter.py. Rows are
   written immediately: a crash keeps everything before it. Call close() at the end.
 """
 import bisect
@@ -49,12 +49,12 @@ GATE = 16.3              # chi-square, 3 degrees of freedom, 99.9 %: a correct m
 RESET_AFTER = 3          # consecutive rejected camera poses before restarting the filter on the camera
 MAX_DT = 0.5             # s; normal steps are 0.05-0.2 s
 # s, delay of the webcam before t_capture (exposure, compression, USB). AUKEY 1080p webcam, measured
-# 2026-11-18 with notebooks/webcam_check.py --latency: 94 ms median from the screen flash, minus ~20 ms
+# 2026-11-18 with scripts/webcam_check.py --latency: 94 ms median from the screen flash, minus ~20 ms
 # of the screen itself.
 CAMERA_EXTRA_DELAY = 0.07
 MAX_CAMERA_AGE = 1.0     # s; an older (or future) t_camera is a clock problem: the pose is used as is
 # Floor of the standard deviations after a camera update (x, y [mm], theta [rad]), tuned on the live runs
-# of 2026-11-18 with notebooks/tune_filter.py.
+# of 2026-11-18 with scripts/tune_filter.py.
 MIN_STD = (3.0, 3.0, np.radians(1.5))
 HISTORY_S = 2.0          # s of odometry kept to compensate the camera delay
 
@@ -76,6 +76,7 @@ def camera_std_at(y: float):
     (y0, s0), (y1, s1) = CAMERA_STD_POINTS
     s = float(np.interp(y, [y0, y1], [s0, s1]))         # constant below y0 and above y1
     return (s, s, CAMERA_STD_THETA)
+
 
 LOG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "tracker_logs")
 LOG_FIELDS = ["t", "speed_left", "speed_right", "target_left", "target_right", "camera_hidden",
@@ -104,6 +105,8 @@ def apply_motion(pose, motion):
 
 
 class PoseTracker:
+    """Filtered pose for the main loop: PoseEKF with the start, dt, camera delay, gate, restart and log around it."""
+
     def __init__(self, calib: Calibration, camera_std: Optional[Sequence[float]] = None,
                  gate: float = GATE, reset_after: int = RESET_AFTER, max_dt: float = MAX_DT,
                  camera_extra_delay: float = CAMERA_EXTRA_DELAY, min_std: Optional[Sequence[float]] = MIN_STD,
@@ -111,7 +114,7 @@ class PoseTracker:
         """ekf_kwargs are passed to PoseEKF (k_distance, k_turn, k_drift, initial_std).
 
         camera_std: standard deviation (x [mm], y [mm], theta [rad]) of every camera pose, the same in the
-        whole arena (tests, notebooks/tune_filter.py). None (default, main.py): it depends on the place of
+        whole arena (tests, scripts/tune_filter.py). None (default, main.py): it depends on the place of
         the pose, camera_std_at(y).
 
         log_path: CSV file where every call to update() is written (None: no log).
@@ -171,18 +174,22 @@ class PoseTracker:
 
     @property
     def initialized(self) -> bool:
+        """True once the camera has seen the robot."""
         return self.ekf is not None
 
     @property
     def pose(self):
+        """Filtered pose (x [mm], y [mm], theta [rad]), or None before the start."""
         return None if self.ekf is None else self.ekf.pose
 
     @property
     def std(self):
+        """Standard deviations of x [mm], y [mm] and theta [rad], or None before the start."""
         return None if self.ekf is None else self.ekf.std
 
     @property
     def P(self):
+        """Copy of the 3x3 covariance of the pose, or None before the start."""
         return None if self.ekf is None else self.ekf.P.copy()
 
     @property

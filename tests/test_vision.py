@@ -1,19 +1,14 @@
 """Vision tests on synthetic images (no camera needed).
 
-Run from the repository root:   python -m pytest notebooks/test_vision.py -q
+Run from the repository root:   python -m pytest tests/test_vision.py -q
 """
-
-import os
-import sys
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from src.vision import MockVision, StaticSource, Vision  # noqa: E402
-from src.vision import config, synthetic  # noqa: E402
-from src.vision.geometry import wrap_angle  # noqa: E402
+from src.vision import MockVision, StaticSource, Vision
+from src.vision import config, synthetic
+from src.vision.geometry import wrap_angle
 
 
 @pytest.fixture(autouse=True)

@@ -1,19 +1,13 @@
 """webcam_check.py: field of view from the camera height, position from tape distances, on synthetic images.
 
-Run from the repository root:   python -m pytest notebooks/test_webcam_check.py -q
+Run from the repository root:   python -m pytest tests/test_webcam_check.py -q
 """
-
-import os
-import sys
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.dirname(__file__))
-
-from src.vision import StaticSource, Vision, config, synthetic  # noqa: E402
-from webcam_check import fov_from_height, position_from_distances  # noqa: E402
+from src.vision import StaticSource, Vision, config, synthetic
+from webcam_check import fov_from_height, position_from_distances
 
 
 @pytest.fixture(autouse=True)

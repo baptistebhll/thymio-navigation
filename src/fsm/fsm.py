@@ -16,6 +16,8 @@ RESET_REPLAN_DEG = 45.0
 
 
 class State(Enum):
+    """What the robot is doing."""
+
     INIT = auto()
     GLOBAL = auto()
     LOCAL = auto()
@@ -26,6 +28,8 @@ class State(Enum):
 
 @dataclass
 class Command:
+    """Output of RobotFSM.step(): wheel speeds (Thymio units), state, waypoint, and why it changed."""
+
     left: float = 0.0
     right: float = 0.0
     state: State = State.INIT
@@ -34,6 +38,8 @@ class Command:
 
 
 class RobotFSM:
+    """Decides at every iteration who drives: motion control, local navigation, or nobody."""
+
     def __init__(
         self,
         world_map,
@@ -100,6 +106,11 @@ class RobotFSM:
         localization_event=None,
         ground=None
     ):
+        """One iteration, conditions checked in a fixed order: kidnapping, goal reached, localization reset, start,
+        end of an avoidance, avoidance in progress, else follow the global path.
+
+        localization_event: last_event of the PoseTracker ("reset": the filter restarted on the camera).
+        """
         if self.state in (State.ERROR, State.GOAL):
             return Command(state=self.state, reason=self.reason)
 

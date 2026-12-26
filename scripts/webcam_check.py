@@ -3,12 +3,12 @@
 Run from the repository root, in the project environment, with nothing else using the webcam
 (close the Windows Camera app, Teams, ...):
 
-    python notebooks/webcam_check.py --list                         # camera indices
-    python notebooks/webcam_check.py --camera 1                     # 1. resolution and real FPS of each mode
-    python notebooks/webcam_check.py --camera 1 --latency           # 2. delay: point the webcam at this screen
-    python notebooks/webcam_check.py --camera 1 --noise                   # 3. pose noise on the arena
-    python notebooks/webcam_check.py --camera 1 --accuracy                # 4. accuracy against a tape measure
-    python notebooks/webcam_check.py --camera 1 --fov 1050                # 5. field of view (camera height in mm)
+    python scripts/webcam_check.py --list                         # camera indices
+    python scripts/webcam_check.py --camera 1                     # 1. resolution and real FPS of each mode
+    python scripts/webcam_check.py --camera 1 --latency           # 2. delay: point the webcam at this screen
+    python scripts/webcam_check.py --camera 1 --noise                   # 3. pose noise on the arena
+    python scripts/webcam_check.py --camera 1 --accuracy                # 4. accuracy against a tape measure
+    python scripts/webcam_check.py --camera 1 --fov 1050                # 5. field of view (camera height in mm)
 
 The arena is the one of src/vision/config.py; --arena W H overrides it (distances between the OUTER
 corners of the corner markers, 0 -> 1 and 0 -> 3, measured with a tape).
@@ -117,7 +117,7 @@ def check_modes(index):
     full = [r for r in results if (r[2], r[3]) == (W, H)]
     print()
     if not full:
-        print(f"No mode gives {W}x{H}. Tell Alexandre the resolution above (config.FRAME_W, FRAME_H).")
+        print(f"No mode gives {W}x{H}. Set FRAME_W and FRAME_H in src/vision/config.py to a resolution listed above.")
         return
     top_fps = max(r[4] for r in full)
     good = [r for r in full if r[4] >= 0.9 * top_fps]

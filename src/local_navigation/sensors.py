@@ -1,3 +1,9 @@
+"""Proximity sensors: geometry, reading <-> distance table, and the virtual world of the map.
+
+The obstacles of the map are flat and the arena has no walls: the real sensors see neither. World gives the
+readings they would have if these were walls.
+"""
+
 import math
 from dataclasses import dataclass, field
 
@@ -7,7 +13,6 @@ from ..vision.graph import grow_polygon
 
 
 N_SENSORS = 7
-FRONT = slice(0, 5)
 
 # Robot frame: x forward, y left (mm, rad).
 SENSOR_POSES = np.array([
@@ -41,6 +46,7 @@ MAX_RANGE_MM = float(PROX_TABLE_MM[-1])
 
 
 def distance_to_prox(d_mm):
+    """Reading of a proximity sensor at this distance [mm] (0: nothing seen)."""
     v = np.interp(
         d_mm, PROX_TABLE_MM, PROX_TABLE_VAL, right=0.0
     )
@@ -48,6 +54,7 @@ def distance_to_prox(d_mm):
 
 
 def prox_to_distance(value):
+    """Distance [mm] of a reading (inf: nothing seen)."""
     value = np.asarray(value, dtype=float)
     d = np.interp(
         value, PROX_TABLE_VAL[::-1], PROX_TABLE_MM[::-1]
@@ -56,6 +63,7 @@ def prox_to_distance(value):
 
 
 def reading(distance_mm):
+    """Reading at this distance [mm], used as a detection threshold."""
     return float(np.interp(
         distance_mm, PROX_TABLE_MM[:-1], PROX_TABLE_VAL[:-1]
     ))
@@ -101,10 +109,13 @@ def _point_polygon_distance(pt, poly):
 
 @dataclass
 class World:
+    """Convex obstacles seen by simulated proximity sensors."""
+
     # Convex, counter-clockwise polygons in mm.
     obstacles: list[np.ndarray] = field(default_factory=list)
 
     def raycast(self, origin, angle, max_range=MAX_RANGE_MM):
+        """Distance [mm] from `origin` to the first obstacle along `angle` (inf: none in range)."""
         o = np.asarray(origin, dtype=float)
         d = np.array([math.cos(angle), math.sin(angle)])
         best = math.inf
@@ -121,6 +132,7 @@ class World:
         return best if best <= max_range else math.inf
 
     def prox(self, pose, noise_std=0.0, rng=None):
+        """The 7 proximity readings at this pose, with optional noise."""
         x, y, th = pose
         c, s = math.cos(th), math.sin(th)
         out = np.zeros(N_SENSORS)
@@ -152,6 +164,7 @@ class World:
         return np.clip(np.round(out), 0, 4500)
 
     def clearance(self, pose):
+        """Gap [mm] between the robot body (a disc) and the closest obstacle; negative: they overlap."""
         x, y, th = pose
 
         centre = np.array([
@@ -168,6 +181,7 @@ class World:
         ) - BODY_RADIUS
 
     def path_is_free(self, points):
+        """True if the robot can drive through these points without touching an obstacle."""
         for (x0, y0), (x1, y1) in zip(points, points[1:]):
             heading = np.arctan2(y1 - y0, x1 - x0)
             n = max(1, int(np.hypot(x1 - x0, y1 - y0) / 15.0))
@@ -195,6 +209,7 @@ def _rect(x0, y0, x1, y1):
 
 
 def arena_walls(width, height, inset=0.0, thickness=ARENA_WALL_MM):
+    """The 4 edges of the arena as walls."""
     w, h, t, i = (
         float(width),
         float(height),
@@ -211,6 +226,7 @@ def arena_walls(width, height, inset=0.0, thickness=ARENA_WALL_MM):
 
 
 def build_virtual_world(world_map):
+    """World with the obstacles of the map, slightly grown, and the arena edges as walls."""
     obstacles = [
         grow_polygon(p, MAP_SENSOR_MARGIN_MM)
         for p in world_map.obstacles

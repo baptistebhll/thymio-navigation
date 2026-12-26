@@ -1,0 +1,11 @@
+# Text files: LF in the repository and in the working folder, on every system
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary
+
+# Keep the language statistics of GitHub about the code
+*.ipynb linguist-documentation
+*.html linguist-documentation

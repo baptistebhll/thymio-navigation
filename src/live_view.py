@@ -103,7 +103,9 @@ def fit_scale(screen, panel_w=PANEL_W, max_scale=MAX_SCALE):
 
 
 class LiveView:
-    def __init__(self, vision, window="G17 robot", scale=None, planner="A*", period=PERIOD, preview_period=0.5,
+    """The live window: what is drawn and which buttons are offered (see the top of the file)."""
+
+    def __init__(self, vision, window="Thymio navigation", scale=None, planner="A*", period=PERIOD, preview_period=0.5,
                  show=True, panel=True):
         """scale: of the camera image in the window; None: as large as fits on the screen, at most MAX_SCALE.
         panel: draw the panel of the filter on the right of the camera image."""
@@ -121,7 +123,7 @@ class LiveView:
         self.trial_info = ""         # summary of the last trial given by main.py, e.g. "goal, 42 s, ..."
         self.robot_status = "Thymio: connecting"
         self.pose = self.camera_pose = self.tracker = self.cmd = None
-        self._segments = self._path = self._nav = None
+        self._segments = self._path = None
         self._t_preview = 0.0
         self._t_trial = None
         self._closed = False
@@ -141,10 +143,10 @@ class LiveView:
         """Map of the vision (it never changes during a trial)."""
         self.world_map = world_map
         self.grown = grow_obstacles(world_map)
-        self._nav = None
         self._t_preview = 0.0
 
     def start_trial(self, fsm, number):
+        """Show trial `number`, driven by `fsm`."""
         self.fsm, self.trial, self.trial_info = fsm, number, ""
         self.phase, self.message = "running", ""
         self._t_trial = time.monotonic()
@@ -152,9 +154,10 @@ class LiveView:
             self.panel.clear()                   # the previous trial stays on the panel until now
 
     def end_trial(self, summary):
+        """Back to the buttons, with the summary of the trial."""
         self.trial_info = summary
         self.fsm, self.tracker, self.cmd, self.pose = None, None, None, None
-        self.phase, self._t_trial, self._nav = "done", None, None
+        self.phase, self._t_trial = "done", None
 
     def set_state(self, pose=None, camera_pose=None, tracker=None, cmd=None):
         """Called by the main loop at every iteration of a trial."""
@@ -166,6 +169,7 @@ class LiveView:
 
     # ------------------------------------------------------------------ actions (buttons, keys)
     def allowed(self, action):
+        """True if the current phase offers this action."""
         return action in PHASES.get(self.phase, set())
 
     def push(self, action):
@@ -178,6 +182,7 @@ class LiveView:
         return self._actions.popleft() if self._actions else None
 
     async def wait_action(self):
+        """Wait for the next action asked by a button or a key."""
         while not self._actions:
             await asyncio.sleep(0.03)
         return self._actions.popleft()
@@ -207,6 +212,7 @@ class LiveView:
             await asyncio.sleep(max(MIN_PAUSE, self.period - (time.monotonic() - t0)))
 
     def close(self):
+        """Stop refreshing and close the window."""
         self._closed = True
         if self.show:
             try:
@@ -216,6 +222,7 @@ class LiveView:
 
     # ------------------------------------------------------------------ drawing
     def refresh(self):
+        """Draw one image of the window and read the keyboard."""
         if self.tracker is None:
             # Outside a trial: read the camera pose here (the main loop reads it during a trial).
             cam = self.vision.get_robot_pose()

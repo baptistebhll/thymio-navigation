@@ -1,6 +1,6 @@
 """Tests of the visibility graph (src/vision/graph.py), no camera needed.
 
-Run from the repository root:   python -m pytest notebooks/test_graph.py -q
+Run from the repository root:   python -m pytest tests/test_graph.py -q
 
 A small Dijkstra is written here so that the tests do not depend on the
 global-navigation module; it takes the same (segments, S, G) input.
@@ -8,18 +8,14 @@ global-navigation module; it takes the same (segments, S, G) input.
 
 import heapq
 import math
-import os
-import sys
 import warnings
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from src.vision import MockVision, config  # noqa: E402
-from src.vision.graph import grow_obstacles, grow_polygon, visibility_graph  # noqa: E402
-from src.vision.map_builder import Map  # noqa: E402
+from src.vision import MockVision, config
+from src.vision.graph import grow_obstacles, grow_polygon, visibility_graph
+from src.vision.map_builder import Map
 
 
 @pytest.fixture(autouse=True)

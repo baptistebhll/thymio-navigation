@@ -1,3 +1,5 @@
+"""Pathfinding and waypoint tracking on the picture of a visibility graph (report, section 3.5; no robot needed)."""
+
 import math
 
 import cv2
@@ -10,6 +12,9 @@ from .pathfinding import global_path_find
 from .global_navigator import GlobalNavigator
 
 def extract_segments(image_path):
+    """Edges, start and goal of the graph drawn on the image, found by colour: red nodes, cyan edges, green start,
+    yellow goal.
+    """
     image = cv2.imread(str(image_path))
 
     if image is None:
@@ -84,6 +89,7 @@ def extract_segments(image_path):
     return segments, S, G
 
 def simulate_global_navigation(image_path, algo="A*"):
+    """Show the path, the robot along it and its current waypoint, with a slider (Jupyter only)."""
     import io
     from IPython.display import display
 

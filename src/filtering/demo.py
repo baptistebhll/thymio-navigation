@@ -1,4 +1,4 @@
-"""Demonstrators of the Kalman filter for the report (section 5.13), run from Group_T17_report.ipynb on runs of main.py
+"""Demonstrators of the Kalman filter for the report (section 5.13), run from docs/report.ipynb on runs of main.py
 saved in data/tracker_logs/ (no robot needed).
 
 Two questions, asked of a run of the robot (a log):
@@ -186,7 +186,7 @@ def _ellipse(mean, cov, n_sigma=2.0, n=48):
 
 
 def _errors(r: Replay, rows):
-    """Filter - camera at the time each image was taken (as notebooks/tune_filter.py), for these rows.
+    """Filter - camera at the time each image was taken (as scripts/tune_filter.py), for these rows.
     When the image was given to the filter, the estimate before it is used (row i already contains its update):
     the filter is interpolated between its iterations up to that one, and held at its value after it.
     Returns (time, error (k, 3), std (k, 3))."""

@@ -1,18 +1,13 @@
 """Smaller test arena with the printed markers (config.use_arena), on synthetic images.
 
-Run from the repository root:   python -m pytest notebooks/test_arena.py -q
+Run from the repository root:   python -m pytest tests/test_arena.py -q
 """
-
-import os
-import sys
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from src.vision import StaticSource, Vision, config, synthetic  # noqa: E402
-from src.vision.geometry import wrap_angle  # noqa: E402
+from src.vision import StaticSource, Vision, config, synthetic
+from src.vision.geometry import wrap_angle
 
 W, H = 700.0, 500.0                     # rectangle of outer corner-marker corners on a table
 CAMERA = (350.0, 250.0, 1000.0)         # camera 1 m above the middle (sees the 4 whole markers)

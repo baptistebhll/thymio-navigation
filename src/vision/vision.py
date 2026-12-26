@@ -35,6 +35,8 @@ from .markers import detect
 
 
 class Vision:
+    """Robot pose, goal and obstacle map from the camera images (see the top of the file)."""
+
     def __init__(self, source=None):
         """source: anything with .latest() -> (frame, frame_id, t). Default: the camera."""
         self.source = source if source is not None else Camera()
@@ -71,6 +73,7 @@ class Vision:
 
     # ------------------------------------------------------------------ outputs
     def get_robot_pose(self):
+        """Pose (x [mm], y [mm], theta [rad]) from a new image, or None."""
         self._update()
         if self._processed_id == self._returned_id:
             self.status["reason"] = "no new frame"
@@ -145,5 +148,6 @@ class Vision:
         return (float(x), float(y), float(wrap_angle(theta)))
 
     def close(self):
+        """Release the camera."""
         if hasattr(self.source, "close"):
             self.source.close()

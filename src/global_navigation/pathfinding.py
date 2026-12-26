@@ -3,10 +3,15 @@
 from heapq import heappush, heappop
 import numpy as np
 
-def global_path_find(segments, S, G, algo="Dijkstra"):
 
-    S = tuple(S)
-    G = tuple(G)
+def global_path_find(segments, start, goal, algo="Dijkstra"):
+    """Shortest path from `start` to `goal` on a graph given by its edges, with algo "Dijkstra" or "A*".
+
+    segments: list of ((x, y), (x, y)), weighted by their length.
+    Returns (path, explored nodes, number of nodes popped); path is None if the goal cannot be reached.
+    """
+    start = tuple(start)
+    goal = tuple(goal)
 
     # Build graph from segments
     graph = {}
@@ -20,18 +25,18 @@ def global_path_find(segments, S, G, algo="Dijkstra"):
 
     open_set = []
 
-    g_costs = {S: 0}
+    g_costs = {start: 0}
     came_from = {}
     explored = set()
 
     operation_count = 0
 
     if algo == "Dijkstra":
-        heappush(open_set, (0, S))
+        heappush(open_set, (0, start))
 
     if algo == "A*":
-        h = np.linalg.norm(np.array(S) - np.array(G))
-        heappush(open_set, (h, 0, S))
+        h = np.linalg.norm(np.array(start) - np.array(goal))
+        heappush(open_set, (h, 0, start))
 
     while open_set:
         operation_count += 1
@@ -47,7 +52,7 @@ def global_path_find(segments, S, G, algo="Dijkstra"):
 
         explored.add(current_pos)
 
-        if current_pos == G:
+        if current_pos == goal:
             break
 
         neighbors = graph.get(current_pos, [])
@@ -68,22 +73,22 @@ def global_path_find(segments, S, G, algo="Dijkstra"):
                     heappush(open_set, (tentative_g_cost, neighbor))
 
                 if algo == "A*":
-                    h_cost = np.linalg.norm(np.array(neighbor) - np.array(G))
+                    h_cost = np.linalg.norm(np.array(neighbor) - np.array(goal))
 
                     f_cost = tentative_g_cost + h_cost
 
                     heappush(open_set, (f_cost, tentative_g_cost, neighbor))
 
     # Reconstruct path
-    if G in explored:
+    if goal in explored:
         path = []
-        current_pos = G
+        current_pos = goal
 
-        while current_pos != S:
+        while current_pos != start:
             path.append(current_pos)
             current_pos = came_from[current_pos]
 
-        path.append(S)
+        path.append(start)
         path.reverse()
 
         return path, explored, operation_count

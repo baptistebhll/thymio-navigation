@@ -72,6 +72,8 @@ def open_capture(index, width, height, backend=None, mjpg=None):
 
 
 class Camera:
+    """Webcam read by a thread that keeps only the newest image."""
+
     def __init__(self, index=config.CAMERA_INDEX, width=config.FRAME_W, height=config.FRAME_H):
         self.cap, self.open_time_s = open_capture(index, width, height)
         if not self.cap.isOpened():
@@ -98,6 +100,7 @@ class Camera:
             return self._frame, self._frame_id, self._t
 
     def wait_first_frame(self, timeout=5.0):
+        """Block until the first image arrives."""
         t0 = time.monotonic()
         while self.latest()[0] is None:
             if time.monotonic() - t0 > timeout:

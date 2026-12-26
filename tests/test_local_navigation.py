@@ -1,20 +1,15 @@
 """Tests of the local navigation, in the simulator (no robot needed). From the repository root:
 
-    python -m pytest src/local_navigation -q
-    python -m src.local_navigation.test_local_navigation      # same, without pytest
+    python -m pytest tests/test_local_navigation.py -q
 """
 import math
-import sys
-from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # repository root, to import src/
-
-from src.local_navigation import (ALIGN, FORWARD, IDLE, LEFT, RIGHT, TURN, LocalNavigator, bearing_to,  # noqa: E402
+from src.local_navigation import (ALIGN, FORWARD, IDLE, LEFT, RIGHT, TURN, LocalNavigator, bearing_to,
                                   config)
-from src.local_navigation.sensors import PROX_MIN_READING, distance_to_prox, prox_to_distance  # noqa: E402
-from src.local_navigation.simulation import (SCENARIOS, World, cylinder, goto_command, move, run,  # noqa: E402
+from src.local_navigation.sensors import PROX_MIN_READING, distance_to_prox, prox_to_distance
+from src.local_navigation.simulation import (SCENARIOS, World, cylinder, goto_command, move, run,
                                              run_scenario)
 
 START, TARGET = (0.0, 0.0, 0.0), (800.0, 0.0)
@@ -454,7 +449,7 @@ def test_kidnapping_during_avoidance_forgets_the_avoidance():
 
 
 def test_kidnapping_goes_through_the_fsm():
-    """Gabin's RobotFSM: lifted -> KIDNAPPING with the motors stopped; put down elsewhere -> path
+    """The FSM: lifted -> KIDNAPPING with the motors stopped; put down elsewhere -> path
     replanned from the new pose -> GLOBAL again."""
     from src.fsm import RobotFSM, State
     from src.vision import Map, config
@@ -480,17 +475,3 @@ def test_kidnapping_goes_through_the_fsm():
         assert np.allclose(fsm.global_nav.path[0], pose[:2])                 # replanned from the new pose
     finally:
         config.ARENA_W_MM, config.ARENA_H_MM, config.CORNER_IDS = saved
-
-
-if __name__ == "__main__":
-    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
-    failed = 0
-    for name, f in tests:
-        try:
-            f()
-            print(f"ok    {name}")
-        except AssertionError as e:
-            failed += 1
-            print(f"FAIL  {name}: {e}")
-    print(f"\n{len(tests) - failed}/{len(tests)} passed")
-    sys.exit(1 if failed else 0)

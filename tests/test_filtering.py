@@ -1,19 +1,15 @@
 """Filtering tests on a simulated robot and camera (no robot, no camera needed).
 
-Run from the repository root:   python -m pytest notebooks/test_filtering.py -q
+Run from the repository root:   python -m pytest tests/test_filtering.py -q
 """
 
-import os
-import sys
 import time
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from src.filtering import Calibration, PoseEKF, PoseTracker, wrap_angle  # noqa: E402
-from src.filtering.tracker import MIN_STD  # noqa: E402
+from src.filtering import Calibration, PoseEKF, PoseTracker, wrap_angle
+from src.filtering.tracker import MIN_STD
 
 CALIB = Calibration(speed_factor=0.35164, wheelbase_mm=94.61)
 CAMERA_STD = (3.0, 3.0, np.radians(2.0))
@@ -198,7 +194,6 @@ def test_uncertainty_floor():
 
 def test_log_replays_to_the_same_poses(tmp_path):
     """A run logged by PoseTracker(log_path=...) is read by tune_filter.py and replayed to the same poses."""
-    sys.path.insert(0, os.path.dirname(__file__))
     import tune_filter
     path = str(tmp_path / "fsm_test.csv")
     with PoseTracker(CALIB, camera_std=CAMERA_STD, camera_extra_delay=0.0, log_path=path) as tracker:

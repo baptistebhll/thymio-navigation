@@ -1,7 +1,7 @@
 """Live test of the pose filter: Thymio + webcam + PoseTracker, drawn on the camera image.
 
-    python notebooks/tracker_live.py                      # arena and camera of src/vision/config.py
-    python notebooks/tracker_live.py --arena 1238 572     # arena measured with a tape, if it differs
+    python scripts/tracker_live.py                      # arena and camera of src/vision/config.py
+    python scripts/tracker_live.py --arena 1238 572     # arena measured with a tape, if it differs
 
 Drive the robot with the keyboard (click on the image window first):
     w / s       forward / backward              a / d    turn on the spot, left / right

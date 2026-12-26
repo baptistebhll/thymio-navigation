@@ -1,19 +1,14 @@
 """Panel of the filter in the live window (src/filter_panel.py) and the odometry alone of PoseTracker.
 
-Run from the repository root:   python -m pytest notebooks/test_filter_panel.py -q
+Run from the repository root:   python -m pytest tests/test_filter_panel.py -q
 """
-
-import os
-import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from src.filter_panel import BLUE, ORANGE, FilterPanel  # noqa: E402
-from src.filtering import Calibration, PoseTracker, odometry_step  # noqa: E402
-from src.live_view import PANEL_W, LiveView  # noqa: E402
-from src.vision import Map  # noqa: E402
+from src.filter_panel import BLUE, ORANGE, FilterPanel
+from src.filtering import Calibration, PoseTracker, odometry_step
+from src.live_view import PANEL_W, LiveView
+from src.vision import Map
 
 CALIB = Calibration(speed_factor=0.35164, wheelbase_mm=94.61)
 CAMERA_STD = (3.0, 3.0, np.radians(2.0))

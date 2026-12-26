@@ -16,7 +16,7 @@ import numpy as np
 from .odometry import Calibration, motion_increment, move_pose, wrap_angle
 
 # Standard deviation of the camera pose (the diagonal of R) when PoseEKF is used alone: first estimate,
-# kept when the filter was tuned on the live runs of 2026-11-18 (notebooks/tune_filter.py). The main loop
+# kept when the filter was tuned on the live runs of 2026-11-18 (scripts/tune_filter.py). The main loop
 # (PoseTracker) uses the accuracy measured on the final arena instead, which depends on where the robot is:
 # tracker.camera_std_at().
 DEFAULT_CAMERA_STD = (5.0, 5.0, np.radians(3.0))      # mm, mm, rad
@@ -25,7 +25,7 @@ DEFAULT_CAMERA_STD = (5.0, 5.0, np.radians(3.0))      # mm, mm, rad
 # angle turned (wheel slip and calibration errors, which the speed sensor cannot see).
 # Each constant is a variance per unit of motion. First set from reference errors (std of 2 % over
 # 300 mm, 5 deg per 90 deg turn, 1 deg per 300 mm), then tuned on the 6 live runs of 2026-11-18 (AUKEY
-# webcam, camera hidden from the filter 288 s in total, notebooks/tune_filter.py; report 5.9): with these
+# webcam, camera hidden from the filter 288 s in total, scripts/tune_filter.py; report 5.9): with these
 # values 99-100 % of the errors stay within 3 sigma; with the first ones only 82-95 %, the filter was
 # over-confident in the turns.
 #   distance: x2 -> std of 2.8 % over 300 mm
@@ -37,6 +37,8 @@ K_DRIFT = np.radians(1.0) ** 2 / 300.0                 # rad² per mm travelled
 
 
 class PoseEKF:
+    """Extended Kalman filter on the pose (x [mm], y [mm], theta [rad]) of the robot."""
+
     def __init__(self, calib: Calibration, initial_pose: Sequence[float],
                  initial_std: Sequence[float] = (10.0, 10.0, np.radians(5.0)),
                  camera_std: Sequence[float] = DEFAULT_CAMERA_STD,

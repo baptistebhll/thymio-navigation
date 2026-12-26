@@ -1,20 +1,16 @@
 """connect(): the Thymio is locked only once the Thymio Device Manager says it is available, and a clear
 message is given when it never is (no robot program running needed).
 
-Run from the repository root:   python -m pytest notebooks/test_robot_connection.py -q
+Run from the repository root:   python -m pytest tests/test_robot_connection.py -q
 """
 
 import asyncio
-import os
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from tdmclient.clientasync import NodeLockError
 
-from tdmclient.clientasync import NodeLockError  # noqa: E402
-
-from src.robot import connection  # noqa: E402
+from src.robot import connection
 
 CONNECTED, AVAILABLE, BUSY = 1, 2, 3
 

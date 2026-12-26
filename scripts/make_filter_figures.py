@@ -1,8 +1,8 @@
-"""Figures of the report, section 5 (filtering), from the logs of notebooks/tracker_live.py.
+"""Figures of the report, section 5 (filtering), from the logs of scripts/tracker_live.py.
 
-    python notebooks/make_filter_figures.py          # -> docs/figures/filter_*.png
+    python scripts/make_filter_figures.py          # -> docs/figures/filter_*.png
 
-The logs are replayed with PoseTracker (notebooks/tune_filter.py), so the figures show the filter with the
+The logs are replayed with PoseTracker (scripts/tune_filter.py), so the figures show the filter with the
 constants currently in the code.
 """
 

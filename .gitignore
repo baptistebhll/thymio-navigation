@@ -18,5 +18,9 @@ Thumbs.db
 *.mov
 *.avi
 
-# Frames saved by notebooks/vision_live.py (key s)
+# Frames saved by scripts/vision_live.py (key s)
 data/captures/
+
+# Test cache, local output of demo.py
+.pytest_cache/
+/demo.gif

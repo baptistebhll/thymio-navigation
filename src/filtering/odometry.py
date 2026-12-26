@@ -28,6 +28,7 @@ class Calibration:
 
     @classmethod
     def from_json(cls, path):
+        """Read a calibration.json written by the calibration notebook."""
         with open(path) as fp:
             data = json.load(fp)
         return cls(

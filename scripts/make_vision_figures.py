@@ -1,6 +1,6 @@
 """Figures and numbers of the report, section 2 (vision), from synthetic images and the tracker logs.
 
-    python notebooks/make_vision_figures.py          # -> docs/figures/vision_*.png and .jpg, numbers printed
+    python scripts/make_vision_figures.py          # -> docs/figures/vision_*.png and .jpg, numbers printed
 
 The synthetic images (src/vision/synthetic.py) come from a pinhole camera 1.3 m above the 6-A3 arena,
 with the robot marker really 60 mm above the paper, so the ground truth is exact. They do not contain lens
@@ -32,7 +32,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(ROOT, "docs", "figures")
 LOG_DIR = os.path.join(ROOT, "data", "tracker_logs")
 
-# The same obstacles as notebooks/test_vision.py (mm, map frame).
+# The same obstacles as tests/test_vision.py (mm, map frame).
 OBSTACLES = [np.array([[200, 200], [380, 200], [400, 380], [220, 360]], float),
              np.array([[500, 450], [650, 410], [690, 590], [540, 620]], float),
              np.array([[600, 120], [700, 90], [730, 270]], float)]

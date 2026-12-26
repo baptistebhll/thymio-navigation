@@ -1,29 +1,25 @@
 """main.py: a whole session with the buttons, on a simulated Thymio and a camera that sees it perfectly.
 
 Build map -> Start (the robot goes around a box to the goal) -> Retry (robot put back) -> Stop -> Quit.
-Run from the repository root:   python -m pytest notebooks/test_session.py -q
+Run from the repository root:   python -m pytest tests/test_session.py -q
 """
 
 import asyncio
 import glob
-import os
-import sys
 import warnings
 
 import numpy as np
 import pytest
 import src.robot.connection as connection
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-import main  # noqa: E402
-from src.filtering import Calibration  # noqa: E402
-from src.live_view import LiveView  # noqa: E402
-from src.local_navigation import LocalNavigator  # noqa: E402
-from src.local_navigation.simulation import World, box  # noqa: E402
-from src.local_navigation.test_local_navigation import FLOOR, FakeThymio  # noqa: E402
-from src.robot import track_updates  # noqa: E402
-from src.vision import Map, config  # noqa: E402
+import main
+from src.filtering import Calibration
+from src.live_view import LiveView
+from src.local_navigation import LocalNavigator
+from src.local_navigation.simulation import World, box
+from test_local_navigation import FLOOR, FakeThymio
+from src.robot import track_updates
+from src.vision import Map, config
 
 ARENA = (1000.0, 700.0)
 START, GOAL = (100.0, 350.0, 0.0), (900.0, 350.0)

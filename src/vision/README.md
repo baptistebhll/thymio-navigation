@@ -34,7 +34,7 @@ path, explored, n_ops = global_path_find(segments, S, G, "A*")   # the planner o
 `get_goal()` keeps the last seen goal when it is hidden (e.g. the robot is on top of it).
 
 ## Markers
-`docs/markers_A4.pdf` (made by `notebooks/make_markers.py` with matplotlib): all 6 on one A4 page. The vision uses the sizes measured with a ruler on our markers (table below, `*_SIZE_MM` in `config.py`); measure them again after a reprint.
+`docs/markers_A4.pdf` (made by `scripts/make_markers.py` with matplotlib): all 6 on one A4 page. The vision uses the sizes measured with a ruler on our markers (table below, `*_SIZE_MM` in `config.py`); measure them again after a reprint.
 
 Corner markers: cut **exactly** on the solid line (piece of 57.6 mm = 38.4 mm marker + 9.6 mm white border), put any corner of the piece on the matching corner of the paper with its edges along the paper edges. Their rotation does not matter: the outer corner is the one farthest from the arena centre, and the homography is fitted to all 16 corners of the 4 markers.
 
@@ -46,17 +46,17 @@ Corner markers: cut **exactly** on the solid line (piece of 57.6 mm = 38.4 mm ma
 
 Camera: AUKEY Stream Series PC-W1, 1920 × 1080 MJPG at 30 fps, fixed focus 0.5–3 m. Horizontal field of view measured on the set-up: `HFOV_DEG = 66.5` (`webcam_check.py --fov`; the box gives ≥ 75° on the diagonal, 67.5° horizontal). Only the 4 corner markers have to be in the image, so the 820.8 mm depth of the arena needs the camera at least 1.11 m above the paper. Ours is at 1115 mm, over the middle: a 38.4 mm marker is then 50 px wide (8.4 px per cell).
 
-Opening (`camera.py`): on Windows the default back-end (Media Foundation) took tens of seconds to open the webcam, and every change of resolution afterwards could restart it (main.py took 1-3 min to start). The size and MJPG are now given at the opening, with `OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS=0`; `camera.open_time_s` gives the time, and `python notebooks/webcam_check.py --camera N` compares the back-ends (`CAMERA_BACKEND`, `CAMERA_MJPG` in `config.py`).
+Opening (`camera.py`): on Windows the default back-end (Media Foundation) took tens of seconds to open the webcam, and every change of resolution afterwards could restart it (main.py took 1-3 min to start). The size and MJPG are now given at the opening, with `OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS=0`; `camera.open_time_s` gives the time, and `python scripts/webcam_check.py --camera N` compares the back-ends (`CAMERA_BACKEND`, `CAMERA_MJPG` in `config.py`).
 
 ## Files
 `config.py` settings · `camera.py` capture thread + `StaticSource` (images you choose) · `markers.py` ArUco detection · `geometry.py` pixel → mm, height correction, marker pose · `map_builder.py` obstacle map · `graph.py` grown obstacles + visibility graph · `vision.py` public API (`Vision`) · `mock.py` `MockVision` · `draw.py` debug overlay · `synthetic.py` synthetic test images · `simulation.py` the whole module on a synthetic image, without robot or webcam (report 2.9).
 
 Needs `opencv-contrib-python` ≥ 4.7 (`pip install -r requirements.txt`).
 
-Tests: `python -m pytest notebooks/test_vision.py notebooks/test_graph.py notebooks/test_arena.py notebooks/test_webcam_check.py -q` · Live viewer: `python notebooks/vision_live.py --list`, then `--camera N` (keys: m map, p path preview, s save frame, q quit).
+Tests: `python -m pytest tests/test_vision.py tests/test_graph.py tests/test_arena.py tests/test_webcam_check.py -q` · Live viewer: `python scripts/vision_live.py --list`, then `--camera N` (keys: m map, p path preview, s save frame, q quit).
 
 ## Another rectangle with the same printed markers
-`python notebooks/vision_live.py --camera N --arena W H` (or `config.use_arena(W, H)`), with `W H` = measured distances between the **outer** corners of markers 0 → 1 and 0 → 3. Only the corner positions change.
+`python scripts/vision_live.py --camera N --arena W H` (or `config.use_arena(W, H)`), with `W H` = measured distances between the **outer** corners of markers 0 → 1 and 0 → 3. Only the corner positions change.
 
 ## Measured on the real set-up
 Details and method in the report, section 2.8.

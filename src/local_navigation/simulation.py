@@ -266,11 +266,11 @@ def run(
                 np.linalg.norm(b - a), 1e-9
             )
 
+            d = np.array(pose[:2]) - a
+
             max_dev = max(
                 max_dev,
-                abs(float(np.cross(
-                    u, np.array(pose[:2]) - a
-                )))
+                abs(float(u[0] * d[1] - u[1] * d[0]))    # 2D cross product: distance to the line
             )
 
         if target is not None and math.dist(pose[:2], target) < goal_tol:

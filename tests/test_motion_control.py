@@ -1,22 +1,18 @@
 """Motion control: turn size, turning in place, and closed-loop runs of the FSM in the simulator.
 
-Run from the repository root:   python -m pytest notebooks/test_motion_control.py -q
+Run from the repository root:   python -m pytest tests/test_motion_control.py -q
 """
 
 import math
-import os
-import sys
 import warnings
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from src.fsm import RobotFSM, State  # noqa: E402
-from src.local_navigation.simulation import World, box, move  # noqa: E402
-from src.motion_control import MotionConfig, MotionController  # noqa: E402
-from src.vision import Map, config  # noqa: E402
+from src.fsm import RobotFSM, State
+from src.local_navigation.simulation import World, box, move
+from src.motion_control import MotionConfig, MotionController
+from src.vision import Map, config
 
 ARENA = (1000.0, 700.0)
 HALF_WHEELBASE = 94.61 / 2

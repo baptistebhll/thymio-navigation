@@ -1,3 +1,4 @@
+"""Link with the Thymio: connection, motor commands, watchdog."""
 from .connection import (
     connect, disconnect, set_motors, load_driver,
     track_updates, variable_updates,

@@ -1,7 +1,7 @@
 """Figure of the report, section 5 (odometry): the open-loop squares replayed through the filter with the
 camera hidden, with the constants currently in the code.
 
-    python notebooks/make_odometry_figures.py          # -> docs/figures/odometry_squares.png
+    python scripts/make_odometry_figures.py          # -> docs/figures/odometry_squares.png
 
 Data: data/ekf_tests/robot_baptiste/runs_20261114_2231.json, saved by notebooks/ekf_robot_test.ipynb
 (measured wheel speeds of every run, and the end pose of the robot's front measured with a ruler).

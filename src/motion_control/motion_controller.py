@@ -14,6 +14,8 @@ def wrap_angle(angle: float) -> float:
 
 @dataclass(frozen=True)
 class MotionConfig:
+    """Gains and limits of the controller (report, section 6.2)."""
+
     cruise_speed: float = 110.0       # Thymio units
     min_speed: float = 45.0          # forward command while approaching target
     slow_radius_mm: float = 180.0    # start reducing speed here
@@ -46,6 +48,7 @@ class MotionController:
             raise ValueError("Invalid in-place turning parameters")
 
     def compute(self, pose, target) -> tuple[float, float]:
+        """Wheel targets (left, right) in Thymio units to drive from `pose` to `target`; (0, 0) if there is nothing to do."""
         if pose is None or target is None:
             return 0.0, 0.0
 

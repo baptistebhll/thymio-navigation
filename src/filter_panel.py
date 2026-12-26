@@ -95,6 +95,8 @@ class MapView:
 
 
 class FilterPanel:
+    """The panel on the right of the live window: record() at every iteration, draw() for every image."""
+
     def __init__(self, history_s=HISTORY_S):
         self.history_s = history_s
         self._layer = None                   # (key, image) of the map without the filter (drawn once)

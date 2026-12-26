@@ -223,16 +223,21 @@ async def disconnect(node):
 
 
 class LinkLost(Exception):
+    """The Thymio no longer sends its sensors or acknowledges the motor commands."""
+
     pass
 
 
 class ThymioLink:
+    """Watches that new sensor values keep arriving during a trial."""
+
     def __init__(self, node):
         self.node = node
         self.count = variable_updates(node)
         self.t_last = time.monotonic()
 
     def new_values(self):
+        """True if the Thymio sent something since the last call."""
         count = variable_updates(self.node)
 
         if count is None:
@@ -246,6 +251,7 @@ class ThymioLink:
         return False
 
     def check(self):
+        """Raise LinkLost after LINK_TIMEOUT_S without new values."""
         if (
             not self.new_values()
             and time.monotonic() - self.t_last > LINK_TIMEOUT_S
@@ -256,6 +262,7 @@ class ThymioLink:
             )
 
     async def wait_fresh(self, client, period):
+        """Wait for new values before a trial starts, at most FRESH_TIMEOUT_S."""
         t0 = time.monotonic()
         self.new_values()
 
@@ -269,6 +276,7 @@ class ThymioLink:
 
 
 async def send_motors(node, left, right):
+    """set_motors(), but raise LinkLost if the Thymio does not acknowledge within SEND_TIMEOUT_S."""
     try:
         await asyncio.wait_for(
             set_motors(node, left, right),

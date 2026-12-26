@@ -33,6 +33,7 @@ SENSOR_FIELDS = [f"prox_{i}" for i in range(7)] + [
 
 
 async def find_goal(vision, timeout=GOAL_TIMEOUT):
+    """Goal position (x, y) in mm, or None if its marker is not seen within `timeout` s."""
     t0 = time.monotonic()
 
     while time.monotonic() - t0 < timeout:
@@ -50,6 +51,9 @@ async def run_trial(
     number, vision, client, node, view,
     world_map, goal, calibration
 ):
+    """Drive the robot to the goal once: read the sensors and the camera, filter the pose, step the FSM, send the
+    motor commands, until the goal, an error, Stop/Quit or a lost link. Returns how it ended.
+    """
     tracker = PoseTracker(
         calibration,
         log_path=new_log_path("fsm"),
@@ -162,6 +166,7 @@ async def run_trial(
 
 
 async def main():
+    """One session: open the camera, connect the Thymio, then follow the buttons of the live window."""
     vision = client = node = view = None
 
     try:

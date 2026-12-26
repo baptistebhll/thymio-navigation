@@ -59,7 +59,7 @@ CAMERA_INDEX = 1          # AUKEY USB webcam (the laptop's own camera is 0); lis
 FRAME_W, FRAME_H = 1920, 1080
 # Back-end used to open the camera: "auto" (DirectShow on Windows, AVFoundation on a Mac), "msmf",
 # "dshow", "avfoundation", "v4l2" or "any". MJPG: most USB webcams give 1080p at 30 fps only in MJPG.
-# Why, and the measurements: camera.py. `python notebooks/webcam_check.py --camera N` compares them.
+# Why, and the measurements: camera.py. `python scripts/webcam_check.py --camera N` compares them.
 CAMERA_BACKEND = "auto"
 CAMERA_MJPG = True
 # Horizontal field of view, used only to estimate the camera position for the height
@@ -90,7 +90,7 @@ MARKER_MASK_MARGIN_MM = 12.0  # band erased around the corner markers (also hide
 
 # --------------------------------------------------------------------------- global-navigation graph
 # Obstacles are grown by ROBOT_RADIUS_MM + SAFETY_MARGIN_MM before building the
-# visibility graph (graph.py): 55 + 25 = 80 mm, decided with the team.
+# visibility graph (graph.py): 55 + 25 = 80 mm.
 # - ROBOT_RADIUS_MM is the HALF-WIDTH of the Thymio (~110 mm wide), not its largest
 #   radius: enough while the robot drives along a path segment.
 # - It holds while motion control turns in forward arcs (see src/motion_control). It
