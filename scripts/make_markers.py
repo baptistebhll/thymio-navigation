@@ -89,9 +89,9 @@ def main():
     m, s = BORDER_MM, CORNER_SIZE_MM
     names = {0: "bottom-left (ORIGIN)", 1: "bottom-right", 2: "top-right", 3: "top-left"}
     spots = {0: (55, 238), 1: (155, 238), 2: (155, 162), 3: (55, 162)}
-    with PdfPages(out, metadata={"Title": "ArUco markers (DICT_4X4_50)"}) as pdf:
+    with PdfPages(out, metadata={"Title": "G17 ArUco markers (DICT_4X4_50)"}) as pdf:
         fig, ax = new_page()
-        ax.text(PAGE_W / 2, 286, "ArUco markers (DICT_4X4_50)  -  arena = 6 A3 sheets",
+        ax.text(PAGE_W / 2, 286, "G17 ArUco markers (DICT_4X4_50)  -  arena = 6 A3 sheets",
                 ha="center", va="baseline", fontsize=11, fontweight="bold")
         ax.text(PAGE_W / 2, 280, f"Corners: cut EXACTLY on the solid line ({s + 2 * m:.0f} mm square), then put "
                 f"any corner of the piece on the matching corner of the paper,", ha="center", va="baseline", fontsize=7)
