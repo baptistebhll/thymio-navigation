@@ -178,7 +178,7 @@ arena, 6 white A3 sheets, black cardboard for the obstacles of the map and a whi
 4. **Run.** Open Thymio Suite, connect the robot, then `python main.py`. Build the map with the arena empty (M), place the
    robot and the goal, and start (Space).
 
-The tests need neither the robot nor the camera, and take about 2 minutes: `python -m pytest`.
+The tests need neither the robot nor the camera, and take a few minutes: `python -m pytest`.
 
 ## Team and contributions
 
