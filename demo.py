@@ -73,4 +73,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")         # Greek letters, when the output goes to a file on Windows
     main()
