@@ -149,7 +149,7 @@ object is placed from it, so the gaps depend on it.
 | `sensors.py` | sensor geometry, reading ↔ distance table, virtual world of the map |
 | `simulation.py` | 2D simulator (robot, `cylinder()`, ray-cast sensors), scenarios, plots |
 | `robot_test.py` | test on the robot alone (pose from dead reckoning) |
-| `test_local_navigation.py` | tests: the figure, side, centre, map check, kidnapping, the whole FSM |
+| `tests/test_local_navigation.py` | tests: the figure, side, centre, map check, kidnapping, the whole FSM |
 | `notebooks/local_navigation_test.ipynb` | step by step on the robot: quick test, sensor table, avoidance runs |
 | `docs/report.ipynb` §4 | the method, and a standalone cell that runs the simulation |
 
