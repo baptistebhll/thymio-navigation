@@ -95,18 +95,22 @@ in a browser).
 <details>
 <summary><b>Equations of the filter</b></summary>
 
-State: the pose $(x, y, \theta)$ in mm and rad, with covariance $P$. From the wheel speeds $v_L, v_R$, the wheelbase $L$ and
-the measured time step $\Delta t$:
+<!-- No inline math in this section: GitHub then shows the equation blocks as code. -->
+
+The state is the pose (x, y, θ), in mm and rad, with its covariance *P*.
+
+**Prediction**, at every iteration. The wheel speeds *v*<sub>L</sub> and *v*<sub>R</sub>, the wheelbase *L* and the
+measured time step Δt give the distance *d* and the rotation Δθ:
 
 ```math
 d = \frac{v_L + v_R}{2}\,\Delta t, \qquad \Delta\theta = \frac{v_R - v_L}{L}\,\Delta t
 ```
 
-Prediction, at every iteration:
-
 ```math
 \begin{pmatrix} x \\ y \\ \theta \end{pmatrix} \leftarrow \begin{pmatrix} x + d\cos\theta \\ y + d\sin\theta \\ \theta + \Delta\theta \end{pmatrix}, \qquad P \leftarrow F P F^\top + G M G^\top
 ```
+
+*F* and *G* are the Jacobians of this motion, and *M* is the noise of the odometry, which grows with the motion:
 
 ```math
 F = \begin{pmatrix} 1 & 0 & -d\sin\theta \\ 0 & 1 & d\cos\theta \\ 0 & 0 & 1 \end{pmatrix}, \quad
@@ -114,19 +118,24 @@ G = \begin{pmatrix} \cos\theta & 0 \\ \sin\theta & 0 \\ 0 & 1 \end{pmatrix}, \qu
 M = \begin{pmatrix} k_d\,|d| & 0 \\ 0 & k_t\,|\Delta\theta| + k_r\,|d| \end{pmatrix}
 ```
 
-Correction, when the camera gives a pose $z$ (it measures the state directly, so $H = I$):
+**Correction**, when the camera gives a pose *z* with noise *R*. The camera measures the state directly, so the
+measurement matrix is the identity:
 
 ```math
-\tilde y = z - (x, y, \theta)^\top, \qquad S = P + R, \qquad K = P S^{-1}
+\tilde y = z - \begin{pmatrix} x \\ y \\ \theta \end{pmatrix}, \qquad S = P + R, \qquad K = P S^{-1}
 ```
 
 ```math
-(x, y, \theta)^\top \leftarrow (x, y, \theta)^\top + K \tilde y, \qquad P \leftarrow (I - K)\,P\,(I - K)^\top + K R K^\top
+\begin{pmatrix} x \\ y \\ \theta \end{pmatrix} \leftarrow \begin{pmatrix} x \\ y \\ \theta \end{pmatrix} + K \tilde y, \qquad P \leftarrow (I - K)\,P\,(I - K)^\top + K R K^\top
 ```
 
-The angle of $\tilde y$ is wrapped to $[-\pi, \pi]$. The camera pose is rejected when $\tilde y^\top S^{-1} \tilde y \gt 16.3$
-(χ², 3 degrees of freedom, 99.9 %). Code: [`src/filtering/ekf.py`](src/filtering/ekf.py) and
-[`src/filtering/tracker.py`](src/filtering/tracker.py).
+The angle of the difference is wrapped to [−π, π]. **Gate**: the camera pose is rejected when
+
+```math
+\tilde y^\top S^{-1} \tilde y \gt 16.3 \qquad (\chi^2,\ 3\ \text{degrees of freedom},\ 99.9\,\%)
+```
+
+Code: [`src/filtering/ekf.py`](src/filtering/ekf.py) and [`src/filtering/tracker.py`](src/filtering/tracker.py).
 
 </details>
 
