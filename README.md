@@ -201,3 +201,7 @@ Project of the course MICRO-452 *Basics of Mobile Robotics* (EPFL, autumn 2026).
 
 AI tools: parts of the code and of the documentation were written with Claude (Anthropic), which also helped prepare this
 public version.
+
+## License
+
+[MIT](LICENSE)
