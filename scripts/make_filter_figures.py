@@ -78,6 +78,7 @@ def figure_occlusion(calib):
 def figure_consistency(calib):
     """Normalised errors with the first constants (left) and the tuned ones (right)."""
     class Args:
+        camera_by_place = False                 # test arena: the same accuracy everywhere
         camera_std = (CAMERA_STD[0], np.degrees(CAMERA_STD[2]))
         camera_delay = tracker_module.CAMERA_EXTRA_DELAY
 
