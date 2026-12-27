@@ -124,7 +124,7 @@ Correction, when the camera gives a pose $z$ (it measures the state directly, so
 (x, y, \theta)^\top \leftarrow (x, y, \theta)^\top + K \tilde y, \qquad P \leftarrow (I - K)\,P\,(I - K)^\top + K R K^\top
 ```
 
-The angle of $\tilde y$ is wrapped to $[-\pi, \pi]$. The camera pose is rejected when $\tilde y^\top S^{-1} \tilde y > 16.3$
+The angle of $\tilde y$ is wrapped to $[-\pi, \pi]$. The camera pose is rejected when $\tilde y^\top S^{-1} \tilde y \gt 16.3$
 (χ², 3 degrees of freedom, 99.9 %). Code: [`src/filtering/ekf.py`](src/filtering/ekf.py) and
 [`src/filtering/tracker.py`](src/filtering/tracker.py).
 
