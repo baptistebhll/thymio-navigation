@@ -11,6 +11,9 @@ only ends 15 cm away from the filter.*
 Team project of 4 students at EPFL. **My part: the Kalman filter, the odometry and its calibration, and the live view**
 ([details](#team-and-contributions)).
 
+**[Read the full report](https://baptistebhll.github.io/thymio-navigation/report.html)** ·
+[Interactive simulation of the filter](https://baptistebhll.github.io/thymio-navigation/)
+
 ## What the robot does
 
 - **Sees the arena**: a webcam above it finds the obstacles, the goal and the robot, with ArUco markers.
@@ -72,8 +75,8 @@ flowchart LR
 ```
 
 Orange: my part. `main.py` runs this loop; each block is a folder or a file of `src/`. The
-[report](docs/report.ipynb) explains and measures every module ([HTML version](docs/report.html), to download and open
-in a browser).
+[report](https://baptistebhll.github.io/thymio-navigation/report.html) explains and measures every module
+([notebook](docs/report.ipynb)).
 
 ## Technical choices
 
